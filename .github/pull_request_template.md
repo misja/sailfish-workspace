@@ -1,4 +1,4 @@
-<!-- Contribution template 1.3.0, 2026-11-25. -->
+<!-- Contribution template 1.4.0, 2026-11-28. -->
 
 ## Change
 
@@ -10,6 +10,9 @@ issue and the design where there is one.
 Which checks ran, on which version and target? Include failures and gaps.
 What ran against the real device or service, and what only against a test
 double? Name behaviour a double invents ([measured behaviour](https://github.com/misja/sailfish-workspace/blob/main/docs/development/principles.md#measured-behaviour)).
+
+Does the change move a responsibility between library and app, or add an app
+choice to the library? Say which, and why ([library and app](https://github.com/misja/sailfish-workspace/blob/main/docs/development/principles.md#library-and-app)).
 Say which checks were automated, an assistant review or a human review. For crypto, isolation or release-critical changes, link the separate
 verification.
 
