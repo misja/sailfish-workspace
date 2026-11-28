@@ -1,6 +1,6 @@
 # Engineering principles baseline
 
-Version: 1.8.0. Adopted 2026-10-10; 1.1.0 adds Sailfish app conventions (2026-11-06); 1.2.0 adds the Sailfish UI check in reviews (2026-11-06); 1.3.0 adds the app icon guidance (2026-11-08); 1.4.0 adds platform mechanisms in code (2026-11-08); 1.5.0 adds personal information (2026-11-09); 1.6.0 adds writing (2026-11-09); 1.7.0 keeps the session handoff local (2026-11-12); 1.8.0 adds measured behaviour (2026-11-25). Source: accepted Phase A constitution proposal. This is a shared baseline, not a generated Spec Kit constitution.
+Version: 1.9.0. Adopted 2026-10-10; 1.1.0 adds Sailfish app conventions (2026-11-06); 1.2.0 adds the Sailfish UI check in reviews (2026-11-06); 1.3.0 adds the app icon guidance (2026-11-08); 1.4.0 adds platform mechanisms in code (2026-11-08); 1.5.0 adds personal information (2026-11-09); 1.6.0 adds writing (2026-11-09); 1.7.0 keeps the session handoff local (2026-11-12); 1.8.0 adds measured behaviour (2026-11-25); 1.9.0 separates library and app (2026-11-28). Source: accepted Phase A constitution proposal. This is a shared baseline, not a generated Spec Kit constitution.
 
 1. **Evidence before assertion.** Separate supplied observations, dated external facts, recommendations and unknowns. Pin build inputs; maintain source/patch/license provenance. Absence of search results is not proof of absence.
 2. **System coexistence.** Community packages must not replace Jolla components. Private runtime isolation covers loader paths, binaries/helpers, RPM resolution, configuration, IPC and upgrade/removal. Demonstrate it through independent evidence.
@@ -52,6 +52,28 @@ platform's own mechanisms instead of tricks or home-made replacements.
   unprompted, with the reason.
 - **Reviews check this:** independent reviewers name tricks and own solutions
   explicitly. Replacing them later costs more than avoiding them.
+
+## Library and app
+
+An app that talks to a device or service keeps the protocol in a library and
+the app's choices in the app (Swell #88, 2026-11-28: a library that offered
+only the actions the app used then hid the player's Delete and Shuffle, and
+moving them out later costs more than keeping them out).
+
+- **The library passes on what the device or service sends:** every item,
+  action and value, not only the ones the app uses today.
+- **The app decides** what it offers, with which text, and what follows (a
+  notice, a remorse, a reload), in its own model subclasses or in QML. Ask:
+  does the device send this, or does the app decide it?
+- **An app choice that stays in the library** because moving it would need
+  code of our own is an option the app sets (a property with a NOTIFY
+  signal), named as such.
+- **Moves between the layers** use the platform's model/view mechanisms
+  (`data()` and `roleNames()` in a subclass, a proxy model where rows are
+  filtered); see "Platform mechanisms in code".
+- **Layering is the maintainer's decision.** A change that moves a
+  responsibility between library and app states the options and their cost
+  before it is built.
 
 ## Measured behaviour
 
