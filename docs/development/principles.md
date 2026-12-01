@@ -1,6 +1,6 @@
 # Engineering principles baseline
 
-Version: 1.9.0. Adopted 2026-10-10; 1.1.0 adds Sailfish app conventions (2026-11-06); 1.2.0 adds the Sailfish UI check in reviews (2026-11-06); 1.3.0 adds the app icon guidance (2026-11-08); 1.4.0 adds platform mechanisms in code (2026-11-08); 1.5.0 adds personal information (2026-11-09); 1.6.0 adds writing (2026-11-09); 1.7.0 keeps the session handoff local (2026-11-12); 1.8.0 adds measured behaviour (2026-11-25); 1.9.0 separates library and app (2026-11-28). Source: accepted Phase A constitution proposal. This is a shared baseline, not a generated Spec Kit constitution.
+Version: 1.10.0. Adopted 2026-10-10; 1.1.0 adds Sailfish app conventions (2026-11-06); 1.2.0 adds the Sailfish UI check in reviews (2026-11-06); 1.3.0 adds the app icon guidance (2026-11-08); 1.4.0 adds platform mechanisms in code (2026-11-08); 1.5.0 adds personal information (2026-11-09); 1.6.0 adds writing (2026-11-09); 1.7.0 keeps the session handoff local (2026-11-12); 1.8.0 adds measured behaviour (2026-11-25); 1.9.0 separates library and app (2026-11-28); 1.10.0 adds known patterns first (2026-11-30). Source: accepted Phase A constitution proposal. This is a shared baseline, not a generated Spec Kit constitution.
 
 1. **Evidence before assertion.** Separate supplied observations, dated external facts, recommendations and unknowns. Pin build inputs; maintain source/patch/license provenance. Absence of search results is not proof of absence.
 2. **System coexistence.** Community packages must not replace Jolla components. Private runtime isolation covers loader paths, binaries/helpers, RPM resolution, configuration, IPC and upgrade/removal. Demonstrate it through independent evidence.
@@ -46,6 +46,15 @@ platform's own mechanisms instead of tricks or home-made replacements.
   - explicit parameters over behaviour derived from string contents;
   - reacting to the actual change (a height, a signal) over timers that guess
     when layout is done.
+- **Known patterns first:** besides the platform's mechanisms, use the
+  established design patterns and standard solutions of software
+  engineering where they fit (Swell #96, 2026-11-30: a queue model that
+  compared the player's status id with the queue's own id needed guard
+  after guard; edge-triggered change detection and a version check at the
+  data source, as in optimistic concurrency, made them unnecessary). A
+  familiar name is not evidence of behaviour. A design that keeps needing
+  guards and special cases is a sign the model is wrong; look for the
+  pattern before adding guards.
 - **No standard mechanism?** State the gap and ask the maintainer before
   building an own solution.
 - **Name what remains:** list any remaining own solutions in the pull request,

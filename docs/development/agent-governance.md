@@ -1,6 +1,6 @@
 # Staged roles and handoffs
 
-Adopted: 2026-10-10. Updated: 2026-11-28. Baseline: 1.8.0. Scope: every real project; synthetic trial uses the same rules.
+Adopted: 2026-10-10. Updated: 2026-11-30. Baseline: 2.0.0. Scope: every real project; synthetic trial uses the same rules.
 
 ## Role activation
 
