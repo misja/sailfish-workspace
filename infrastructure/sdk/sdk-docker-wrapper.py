@@ -1,12 +1,12 @@
 #!/usr/bin/python3
-"""Scoped SDK 3.13.5 workaround: omit image device nodes in unprivileged LXD."""
+"""Scoped SDK 3.14.2 workaround: omit image device nodes in unprivileged LXD."""
 import hashlib
 import os
 from pathlib import Path
 import sys
 import tarfile
 
-EXPECTED = "d297068072a9898897d3af5ab7128720afa2ccf7baf549dffd4a06ec04425e33"
+EXPECTED = "e33024aacb001936dd6eec22bec94f1da3e57e0f4935254013dae38da3722ae0"
 CONTEXT = Path("/home/ubuntu/SailfishOS/mersdk")
 
 def adapt(context):
@@ -37,7 +37,7 @@ if __name__ == "__main__":
         marker = "tar -C /srv/mer --numeric-owner -xpf /host_install/mersdk/sailfish-tools.tar.xz"
         if marker in args[-1]:
             tooling = CONTEXT / "sailfish-tools.tar.xz"
-            expected = "0096efac095cab4c82ffd6012ba96ecaf4f52a8ecb07c936d2e214c41af318e0"
+            expected = "dd7ed0cfaad4287af3475e5b8f3ae6251bc6e41beb99e769174e9d245342ff74"
             if hashlib.file_digest(tooling.open("rb"), "sha256").hexdigest() != expected:
                 raise RuntimeError("SDK tooling archive changed; review required")
             exclusions = " ".join("--exclude='*/dev/" + name + "'" for name in
