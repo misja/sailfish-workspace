@@ -1,4 +1,4 @@
-<!-- Contribution template 1.4.0, 2026-11-28. -->
+<!-- Contribution template 1.5.0, 2026-12-25. -->
 
 ## Change
 
@@ -25,6 +25,5 @@ verification.
 - [ ] Workarounds and custom mechanisms used instead of platform or upstream
       facilities are named, with the reason.
 
-Note material AI assistance and how its output was checked. State any
-maintainer decision this revision needs. Merge acceptance does not authorize
+State any maintainer decision this revision needs. Merge acceptance does not authorize
 device or system changes, package publication or upstream submission.

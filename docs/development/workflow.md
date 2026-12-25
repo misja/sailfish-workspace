@@ -9,8 +9,8 @@ only when the change satisfies its acceptance criteria. Existing feature
 specifications and plans remain design references, not a second backlog.
 
 The Sailfish project board provides one view across the repositories.
-Shared work belongs in sailfish-workspace; choose the runtime
-or password-store repository when creating an issue about that component.
+Shared work belongs in sailfish-workspace; an issue about one project belongs
+in that project's repository.
 The status options are Todo, In Progress and Done. Select work from the board
 and set its issue In Progress before implementation. Record current findings,
 linked PRs and the next action in that issue; keep dependencies current.
@@ -47,11 +47,9 @@ adjusting these working agreements or preparing a release.
 
 ## Repository responsibilities
 
-| Repository | Work |
-| --- | --- |
-| sailfish-workspace | Shared policy, architecture and SDK infrastructure |
-| sailfish-gnupg-runtime | Runtime and native pinentry behavior, packaging and lifecycle |
-| sailfish-password-store | pass/OTP integration and supporting packages |
+sailfish-workspace holds what every project can use: working agreements,
+knowledge of the platform and SDK infrastructure. A project's repository holds
+its code, design, packaging and tests.
 
 Keep design and evidence with the responsible component, linking related issues
 and PRs across repositories. Record an enduring decision once and link back to
@@ -62,7 +60,8 @@ and historical Markdown records do not override live issue or board state.
 Essential assistant/contribution instructions and templates are kept in each
 repository. Shared templates are maintained in workspace and copied after
 review; there is no automatic synchronization. The copies are the AGENTS.md
-baseline, in every child repository, and `.github/` (the issue templates and
+baseline, in every child repository (local only in forks of upstream
+projects), and `.github/` (the issue templates and
 the pull request template, each with a version line), in every child
 repository with issues. Each copy is made from a reviewed diff. Spec Kit is an optional drafting
 tool; it does not add authority or replace the maintainer's judgment.
@@ -78,8 +77,8 @@ explain component relationships and where to start, expand project-specific
 terms before using them, keep internal review and approval history in
 issues, and assume no knowledge of earlier discussions.
 
-State each component's actual boundaries: the separate GnuPG namespace does not
-imply that pass or native integration has the same package coexistence behavior.
+State each component's actual boundaries; do not let one component's
+guarantees be read as another's.
 The distinct Release Manager reviews public-facing entry documentation as well
 as releases; technical review checks the underlying claims. Preserve upstream
 fork documentation and pins; explain adaptation roles in the existing source map.

@@ -8,7 +8,7 @@ For a change, open a pull request explaining the problem, the resulting behavior
 
 This project uses AI-assisted development tools. The maintainer is responsible for deciding what is merged and released.
 
-Contributors must understand and review the changes they submit, whether written manually or with assistance. If AI materially contributed to a change, briefly state what it helped with and how the result was checked. Tool output and generated text are not evidence that a change is correct.
+Contributors must understand and review the changes they submit, whether written manually or with assistance. For the maintainer's own pull requests, the statement above is the disclosure; other contributors briefly state what AI helped with and how the result was checked. Tool output and generated text are not evidence that a change is correct.
 
 The maintainer reviews proposed changes before merge. Crypto behavior, runtime/package isolation and release-critical changes also require verification separate from implementation. Reports must distinguish automated checks, assistant review and human review. An assistant reviewing its own work, or another assistant agreeing with it, is not a human audit. The maintainer decides whether the evidence is sufficient; unresolved findings stay open.
 

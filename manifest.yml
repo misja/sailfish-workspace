@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "policy_baseline": "1.1.0",
+  "policy_baseline": "2.1.0",
   "layout": "Sibling directories named exactly like the GitHub repositories; paths are relative to the workspace parent.",
   "development_tools": {
     "spec_kit": {
@@ -64,16 +64,26 @@
   },
   "target_policy": {
     "default_release_targets": [
-      "sailfishos-5.2.0.18-aarch64"
+      "sailfishos-5.2.0.23-aarch64"
     ]
   },
   "release_targets": [
+    {
+      "id": "sailfishos-5.2.0.23-aarch64",
+      "os": "Sailfish OS",
+      "os_version": "5.2.0.23",
+      "architecture": "aarch64",
+      "lifecycle": "active",
+      "sdk_build_target": "SailfishOS-5.2.0.23-aarch64",
+      "build_verification": "pending",
+      "runtime_verification": "pending"
+    },
     {
       "id": "sailfishos-5.2.0.18-aarch64",
       "os": "Sailfish OS",
       "os_version": "5.2.0.18",
       "architecture": "aarch64",
-      "lifecycle": "active",
+      "lifecycle": "retired",
       "sdk_build_target": null,
       "build_verification": "pending",
       "runtime_verification": "pending"
