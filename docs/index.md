@@ -2,7 +2,9 @@
 
 ## Developing an app
 
-- [SDK setup](development/sdk-bootstrap.md)
+- [SDK setup](development/sdk-setup.md)
+- [Testing](development/testing.md)
+- [Sailfish UI](development/sailfish-ui.md)
 - [App icons](development/app-icons.md)
 - [Release targets](development/release-targets.md)
 
@@ -18,6 +20,7 @@
 ## GnuPG runtime and pass packages (no longer developed)
 
 - [Checking out the repositories](development/getting-started.md)
+- [From public sources to a package build](development/sdk-bootstrap.md)
 - [Recreating the package sources](development/source-bootstrap.md)
 - [Upstream forks](development/upstream-forks.md)
 - [Release delivery](development/release.md)

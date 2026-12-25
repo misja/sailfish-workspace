@@ -1,15 +1,19 @@
-# Project release targets
+# Release targets
 
-Owner: Architect. Updated: 2026-12-25.
+A release target is a Sailfish OS version and architecture that a project
+supports. The [manifest](../../manifest.yml) lists them. The default for new
+work is `sailfishos-5.2.0.23-aarch64`, built with
+`SailfishOS-5.2.0.23-aarch64` from SDK 3.14.2.
 
-The workspace manifest maintains an extensible `release_targets` list. Sailfish OS 5.2.0.23/aarch64 is the active release target for our projects since 2026-12-25; 5.2.0.18 is retired. The active lifecycle expresses release intent; each project verifies its own build and runtime. It is not an immutable workspace-wide OS version.
-
-`target_policy.default_release_targets` defines the initial selection for new project release plans. Each project's release plan records its own project version and the target IDs it supports. Project release versions and Sailfish OS versions are independent. The infrastructure workspace itself does not produce a device RPM.
-
-Add future OS versions or architectures as new target entries with stable IDs, explicit lifecycle and separate verification state. Existing entries and their historical release evidence remain. Adding a target does not automatically retire an older one or claim compatibility. Change default selection and retirement deliberately with the maintainer; support claims require target-specific evidence.
-
-For each project release, record source revision, project version, release target IDs, actual SDK/build target, artifact hashes and build/runtime validation results. A single artifact may serve multiple release targets if compatibility is verified for each. This does not require a separate repository, branch, SDK installation or container for every target.
-
-`sdk_build_target` is the actual toolchain mapping, distinct from the release target. The 5.2.0.23 entry maps to SailfishOS-5.2.0.23-aarch64 (SDK 3.14.2). The earlier SailfishOS-5.1.0.11-aarch64 smoke build belongs to environment verification and does not add 5.1 to the project's release target list.
-
-See [manifest](../../manifest.yml) and SDK evidence (not included in this initial source export). No future target is added by automatic tracking of `latest`.
+- Each project records the targets it supports and checks its own build and
+  runtime. A target in the manifest says what we intend, not that an app works
+  there.
+- The build target (`sdk_build_target`) and the release target can differ. One
+  package can serve more than one release target once it is checked on each.
+- A new version or architecture is a new entry with its own ID. It does not
+  retire the older one; the maintainer decides the default and when a target
+  retires. Retired entries stay, because older releases refer to them.
+- For a release, record the source revision, the project version, the target
+  IDs, the build target used, the hashes of the packages and the results.
+- The project version and the Sailfish OS version are independent. Nothing
+  follows `latest` automatically.

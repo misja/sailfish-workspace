@@ -6,7 +6,9 @@ to one project only belongs in that project's repository.
 
 | Looking for | Page |
 | --- | --- |
-| Setting up the Sailfish SDK | [SDK setup](docs/development/sdk-bootstrap.md) |
+| Setting up the Sailfish SDK | [SDK setup](docs/development/sdk-setup.md) |
+| Testing in the SDK, the emulator and on a phone | [Testing](docs/development/testing.md) |
+| Designing pages the Sailfish way | [Sailfish UI](docs/development/sailfish-ui.md) |
 | Designing a launcher icon | [App icons](docs/development/app-icons.md) |
 | Choosing Sailfish OS versions to support | [Release targets](docs/development/release-targets.md) |
 | How we design, test and write | [Principles](docs/development/principles.md) |
