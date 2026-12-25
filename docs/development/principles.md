@@ -1,6 +1,6 @@
 # Engineering principles baseline
 
-Version: 1.10.0. Adopted 2026-10-10; 1.1.0 adds Sailfish app conventions (2026-11-06); 1.2.0 adds the Sailfish UI check in reviews (2026-11-06); 1.3.0 adds the app icon guidance (2026-11-08); 1.4.0 adds platform mechanisms in code (2026-11-08); 1.5.0 adds personal information (2026-11-09); 1.6.0 adds writing (2026-11-09); 1.7.0 keeps the session handoff local (2026-11-12); 1.8.0 adds measured behaviour (2026-11-25); 1.9.0 separates library and app (2026-11-28); 1.10.0 adds known patterns first (2026-11-30). Source: accepted Phase A constitution proposal. This is a shared baseline, not a generated Spec Kit constitution.
+Version: 1.11.0. Adopted 2026-10-10; 1.1.0 adds Sailfish app conventions (2026-11-06); 1.2.0 adds the Sailfish UI check in reviews (2026-11-06); 1.3.0 adds the app icon guidance (2026-11-08); 1.4.0 adds platform mechanisms in code (2026-11-08); 1.5.0 adds personal information (2026-11-09); 1.6.0 adds writing (2026-11-09); 1.7.0 keeps the session handoff local (2026-11-12); 1.8.0 adds measured behaviour (2026-11-25); 1.9.0 separates library and app (2026-11-28); 1.10.0 adds known patterns first (2026-11-30); 1.11.0 adds checks that answer a question and pull requests (2026-12-25). Source: accepted Phase A constitution proposal. This is a shared baseline, not a generated Spec Kit constitution.
 
 1. **Evidence before assertion.** Separate supplied observations, dated external facts, recommendations and unknowns. Pin build inputs; maintain source/patch/license provenance. Absence of search results is not proof of absence.
 2. **System coexistence.** Community packages must not replace Jolla components. Private runtime isolation covers loader paths, binaries/helpers, RPM resolution, configuration, IPC and upgrade/removal. Demonstrate it through independent evidence.
@@ -26,7 +26,7 @@ after a maintainer questions them. Record the relevant upstream/platform behavio
 the actual unsolved problem and the simpler alternatives in the existing issue.
 Independent reviewers must question the necessity of the requirements themselves.
 Apply this to the primary assistant and delegated agents; AGENTS baseline 1.3.0
-makes it a persistent instruction in each project checkout.
+made it a persistent instruction in each project checkout.
 
 ## Platform mechanisms in code
 
@@ -121,6 +121,46 @@ offer). Assumptions are not evidence (principle 1).
   seen to fail before the fix.
 - **Reviews ask:** which behaviour of a double is measured and which assumed,
   and which state each end leaves.
+
+## Checks that answer a question
+
+A check is worth its time when its result can change what we do next.
+
+- **Reach the change:** read whether the test runs the changed code before
+  starting it. On 2026-12-25 a flaky test was repeated for a fix it hardly
+  touched; reading the code would have shown that.
+- **Repeat for a reason:** an intermittent fault is compared with the same
+  setup and number of runs before and after the change. More runs do not make
+  another test's result stronger.
+- **Show that zero means zero:** a search, a counter or a sanitizer that
+  reports nothing may be looking in the wrong place (2026-12-25: the reports
+  were in another log file). Let it find a known case first.
+- **A review finding is a lead:** measure it, or show it in the source,
+  before it is fixed, published or passed on.
+- **C and C++:** run the tests with AddressSanitizer, LeakSanitizer and
+  UndefinedBehaviorSanitizer, and ThreadSanitizer where the platform has it.
+  Attribute every report: our change, code that was there, or a library. Name
+  what was not measured. A separate agent reviews the whole diff for style,
+  resource and thread safety, and undefined behaviour.
+- **Target versions only:** support for an older version is a decision, not a
+  precaution. Conditional code and skipped tests for it hide what is tested.
+  Package version requirements and upstream's own conditions stay.
+
+## Pull requests
+
+A pull request costs the reviewer more than the author, most of all upstream.
+
+- **Agreed first:** the maintainer reads the diff and the text before the pull
+  request is opened or changed. Approval of one step is not approval of the
+  next.
+- **Independent:** open pull requests merge cleanly in any order and each
+  passes its tests alone. A small fix that several need goes into each of them
+  with the same lines. Check the overlap with `git merge-tree`.
+- **Few:** a correction goes into the open pull request it concerns. A new one
+  has a purpose of its own. Upstream, plan the number, size and order around
+  the reviewer's time.
+- **Short:** the problem, the fix, how it was tested and what remains. One
+  figure that carries the argument, no tables of measurements.
 
 ## Personal information
 

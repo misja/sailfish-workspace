@@ -1,6 +1,6 @@
 # Staged roles and handoffs
 
-Adopted: 2026-10-10. Updated: 2026-11-30. Baseline: 2.0.0. Scope: every real project; synthetic trial uses the same rules.
+Adopted: 2026-10-10. Updated: 2026-12-25. Baseline: 2.1.0. Scope: every real project; synthetic trial uses the same rules.
 
 ## Role activation
 
@@ -13,7 +13,7 @@ Substantial architecture/scope decisions require a separate agent review before
 implementation, checking simpler alternatives and maintenance cost. Crypto,
 runtime/package isolation and release-critical changes also require separate
 review of the resulting artifacts before maintainer review. The maintainer
-explicitly authorizes delegation for these required reviews (AGENTS baseline 1.2.0).
+explicitly authorizes delegation for these required reviews.
 Do not replace a reviewer with the builder under another role label. Resolve
 findings first; report an unavailable required reviewer rather than proceeding
 with dependent work. Do not add speculative infrastructure or duplicate process
@@ -31,7 +31,7 @@ Spec Kit hooks and parallel markers do not supply it.
 
 ## Bounded execution and evidence
 
-Proposed workflow clarification, 2026-11-04: balance thoroughness with time and token cost.
+Balance thoroughness with time and token cost.
 This refines how the existing gates are applied; it does not waive checks,
 independent review, approval boundaries or release roles.
 
@@ -85,7 +85,7 @@ reason. Keep review/approval history in the existing release issue.
 
 ## Research before proposing new mechanisms
 
-All roles, including delegated agents, follow AGENTS baseline 1.3.0: inspect
+All roles, including delegated agents, inspect
 maintained upstream behavior and actual platform facilities before adding a
 requirement or custom mechanism. The scope/design reviewer must ask whether the
 problem comes from an unnecessary project restriction. Record evidence and the
@@ -128,12 +128,12 @@ Next action:
 
 ## Verification and authorization
 
-Builder self-tests are sufficient for routine low-risk integration checks. Crypto behavior,
+Builder self-tests are sufficient for routine low-risk integration checks, except that C and C++
+changes also get the sanitizer run and code-quality review in AGENTS.md. Crypto behavior,
 runtime/package isolation and release-critical changes require verification separate from implementation.
 Changing a role label on the builder does not create independence. Distinguish
 automated checks, assistant review and human review. Assistant agreement is not
-a human audit; the maintainer reviews changes and judges the evidence. No independent review was
-performed during the Spec Kit trial; a separate security verification remains due for real packaging.
+a human audit; the maintainer reviews changes and judges the evidence.
 
 Existing scoped approval persists. Proceed autonomously with reversible work inside that scope;
 prepare concrete artifacts before requesting approval for a new installation, security exception,
