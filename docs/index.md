@@ -17,16 +17,11 @@
 - [Spec Kit](development/spec-kit.md)
 - [License of original work](../LICENSING.md) and [of upstream parts](../THIRD_PARTY.md)
 
+## Research
+
+- [OpenPGP architecture study, 2026-10-18](development/openpgp-architecture-study-20261018.md)
+
 ## GnuPG runtime and pass packages (no longer developed)
 
-- [Checking out the repositories](development/getting-started.md)
-- [From public sources to a package build](development/sdk-bootstrap.md)
-- [Recreating the package sources](development/source-bootstrap.md)
-- [Upstream forks](development/upstream-forks.md)
-- [Release delivery](development/release.md)
-- [Clean SDK build, 2026-10-15](development/clean-sdk-build-20261015.md)
-- [OpenPGP architecture study, 2026-10-18](development/openpgp-architecture-study-20261018.md)
-- [Workspace bootstrap specification](../specs/001-workspace-bootstrap/spec.md)
-- [Export scope](EXPORT_SCOPE.md)
-- [Bootstrap validation, 2026-10-14](development/bootstrap-validation-20261014.md)
-- [Source bootstrap validation, 2026-10-14](development/source-bootstrap-validation-20261014.md)
+Their build tools and records are in
+[an earlier revision](https://github.com/misja/sailfish-workspace/blob/9c378e115bb92e1a177b5ca96deb41ce7768487b/docs/index.md#gnupg-runtime-and-pass-packages-no-longer-developed).

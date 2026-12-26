@@ -11,7 +11,7 @@ scaffold scripts. Feature documents were completed manually. This was not an
 end-to-end model-driven workflow or independent security audit.
 
 The public workspace carries the resulting working agreements, staged role
-policy, architecture, bootstrap spec/plan/tasks and plain Markdown templates.
+policy, architecture and plain Markdown templates.
 The original local trial, raw reports, generated .agents skills and component
 .specify state were not in the initial public export. A clone does not recreate
 the old machine's CLI installation, assistant skills or active feature state.
@@ -20,9 +20,7 @@ the old machine's CLI installation, assistant skills or active feature state.
 
 Use the feature templates under infrastructure/templates/features/ in the
 responsible repository. Keep one spec/plan/tasks set for a substantial feature;
-GitHub issues and PRs remain the work tracker. The public bootstrap record was
-written from the accepted organization decisions and dated local integration
-record; it is a curated handoff, not a copy of generated Spec Kit state.
+GitHub issues and PRs remain the work tracker.
 AGENTS.md is optional assistant guidance. Human contributors start at
 CONTRIBUTING.md.
 
@@ -44,8 +42,7 @@ specify init --help
 ~~~
 
 This downloads software. The source commit is pinned, but transitive Python
-dependencies are not a fully hash-locked environment. Installation is optional
-and is not performed by the workspace checkout helper.
+dependencies are not a fully hash-locked environment. Installation is optional.
 
 Generate integration assets in a disposable new directory first, using the
 integration/script flags documented by that pinned version. Review them before
