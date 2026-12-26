@@ -2,8 +2,8 @@
 
 Started: 2026-10-18. Feasibility study closed: 2026-11-01; separate final source/reuse assessment complete. No product architecture adopted.
 Owner: primary assistant. Separate architecture reviewer: reviewer agent.
-Decision owner: the maintainer. Related existing work: [password-store #2](https://github.com/misja/sailfish-password-store/issues/2)
-and [runtime #4](https://github.com/misja/sailfish-gnupg-runtime/issues/4).
+Decision owner: the maintainer. Related existing work: password-store #2
+and runtime #4.
 No architecture or migration is accepted by this document.
 
 
@@ -85,7 +85,7 @@ approved packaging pins. Existing release/source locks remain authoritative.
 
 | Input | Examined revision / evidence | What it establishes |
 | --- | --- | --- |
-| Current package sources | [source lock](../../../sailfish-password-store/sources.lock.json): pass upstream `1078f2514d579178d5df7042c6a790e9c9b731ad`, adaptation `24d4ab48afcc66dcccc14591c41c6fd2c750a4a3`; OTP adaptation `e5dc12c98c3b134eb8e65f00afabee9b525fac93` | Released source identities; current working branches may have later documentation commits. |
+| Current package sources | source lock: pass upstream `1078f2514d579178d5df7042c6a790e9c9b731ad`, adaptation `24d4ab48afcc66dcccc14591c41c6fd2c750a4a3`; OTP adaptation `e5dc12c98c3b134eb8e65f00afabee9b525fac93` | Released source identities; current working branches may have later documentation commits. |
 | Sailfish Secrets | local adaptation `3e79aaec2092ecc1ddd449d36b9ebc2bd724713b`, README and RPM recipe | Plugin architecture; GnuPG plugins separate from default SQLCipher/OpenSSL plugins. Not proof of installed device consumers. |
 | RNP | [`v0.18.1` headers](https://github.com/rnpgp/rnp/blob/v0.18.1/include/rnp/rnp.h), [CMake](https://github.com/rnpgp/rnp/blob/v0.18.1/CMakeLists.txt), [installation](https://github.com/rnpgp/rnp/blob/v0.18.1/docs/installation.adoc); observed main `96f35e38d4f8303317392cd213b649f37d753839` dated 2026-09-26 | FFI library and own CLI; Botan/OpenSSL backends; GPG/KBX/G10 keystores and password callbacks. Main not selected for packaging. |
 | Sailfish RNP POC | [`effb3a471738fddf221bc68136bb9789011b2355`](https://github.com/dcaliste/sailfish-crypto-plugins/tree/effb3a471738fddf221bc68136bb9789011b2355), 2026-09-03 | Secrets plugin, separate QMF plugin, direct librnp calls and UI callback. Initial demonstration per [issue #199](https://github.com/sailfishos/sailfish-secrets/issues/199#issuecomment-5440101334). |

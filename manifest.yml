@@ -1,7 +1,6 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "policy_baseline": "2.1.0",
-  "layout": "Sibling directories named exactly like the GitHub repositories; paths are relative to the workspace parent.",
   "development_tools": {
     "spec_kit": {
       "version": "1.1.3",
@@ -10,57 +9,6 @@
       "integration": "codex",
       "record": "docs/development/spec-kit.md"
     }
-  },
-  "projects": [
-    {
-      "name": "sailfish-workspace",
-      "kind": "infrastructure",
-      "remote": "https://github.com/misja/sailfish-workspace.git",
-      "branch": "main"
-    },
-    {
-      "name": "sailfish-gnupg-runtime",
-      "kind": "packaging",
-      "remote": "https://github.com/misja/sailfish-gnupg-runtime.git",
-      "branch": "main"
-    },
-    {
-      "name": "sailfish-password-store",
-      "kind": "packaging",
-      "remote": "https://github.com/misja/sailfish-password-store.git",
-      "branch": "main"
-    },
-    {
-      "name": "sailfish-secrets",
-      "kind": "upstream-fork",
-      "remote": "https://github.com/misja/sailfish-secrets.git",
-      "upstream": "https://github.com/sailfishos/sailfish-secrets.git",
-      "branch": "sailfish/native-pinentry-compat",
-      "commit": "3e79aaec2092ecc1ddd449d36b9ebc2bd724713b"
-    },
-    {
-      "name": "sailfish-pass",
-      "kind": "upstream-fork",
-      "remote": "https://github.com/misja/sailfish-pass.git",
-      "upstream": "https://github.com/zx2c4/password-store.git",
-      "branch": "sailfish/private-gpg",
-      "commit": "24d4ab48afcc66dcccc14591c41c6fd2c750a4a3"
-    },
-    {
-      "name": "pass-otp",
-      "kind": "upstream-fork",
-      "remote": "https://github.com/misja/pass-otp.git",
-      "upstream": "https://github.com/pass-extension/pass-otp.git",
-      "branch": "sailfish/stdin-private-backend",
-      "commit": "e5dc12c98c3b134eb8e65f00afabee9b525fac93"
-    }
-  ],
-  "environment": {
-    "sdk_release": "3.13.5",
-    "smoke_test_build_target": "SailfishOS-5.1.0.11-aarch64",
-    "scope": "Historical tested environment; SDK provisioning and target validation are separate.",
-    "build_engine_route": "Official Sailfish SDK guidance; Docker directly on the Linux development host is the documented default route.",
-    "optional_lxc_adaptation": "infrastructure/sdk/sdk-docker-wrapper.py"
   },
   "target_policy": {
     "default_release_targets": [
