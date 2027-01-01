@@ -1,6 +1,6 @@
 # Agent instructions — Sailfish workspace
 
-Baseline version: 2.1.0 (2026-12-25).
+Baseline version: 2.2.0 (2027-01-01).
 
 Instructions for coding assistants. Contributors start with CONTRIBUTING.md;
 the reasons behind these rules are in docs/development/principles.md, the
@@ -47,6 +47,10 @@ them into each delegated task and across sessions.
   service (dated, cited); unmeasured behaviour is marked invented and is an
   open risk. Specs list every end state of a stateful feature; results say
   what ran on the device and what on a double.
+- A design for a screen starts from a page of Jolla's apps and the app's own
+  pages that do the same, with screenshots of both, and names the differences.
+  It says what the user sees while a request runs, after it fails and when the
+  value changes elsewhere.
 - Support only the project's recorded target versions: add no version checks,
   conditional code or skipped tests for older ones. Package version
   requirements and upstream's own conditions stay.
@@ -68,7 +72,11 @@ them into each delegated task and across sessions.
 - Run checks appropriate to the change, regression tests included; record
   failures and limitations. Never call unexecuted tests passed. Know which
   question a run answers and that it can answer it; stop when it is
-  answered, and repeat only for a stated reason.
+  answered, and repeat only for a stated reason. While building, run what the
+  change touches. Run the full set when the review findings are in; after
+  that, repeat what a change can affect.
+- Show the maintainer screenshots of a new or changed screen before the full
+  run and the device check.
 - A conclusion that rests on finding nothing needs proof that the check can
   find a known case.
 - A reviewer's finding is a lead: verify it before acting on it or repeating

@@ -35,6 +35,9 @@ Sailfish OS 5.2.0.23 has Silica 1.2.157.
 - Design the idle, busy, empty, error, retry and cancelled states. Cancel does
   what the service behind it really does.
 - Requests do not block the page. An answer can arrive after the page is gone.
+- A setting that can be set again shows the choice at once and stays usable. It
+  returns to the real value when the request fails. An action that runs once,
+  such as an update, is disabled while it runs.
 - An action that is only reachable by holding or revealing has a visible label
   or hint somewhere.
 
