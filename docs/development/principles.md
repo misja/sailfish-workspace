@@ -1,6 +1,6 @@
 # Engineering principles baseline
 
-Version: 1.12.0 (2027-01-01). Adopted 2026-10-10 from the accepted Phase A constitution proposal; git has the history. This is a shared baseline, not a generated Spec Kit constitution.
+Version: 1.12.1 (2027-01-02). Adopted 2026-10-10 from the accepted Phase A constitution proposal; git has the history. This is a shared baseline, not a generated Spec Kit constitution.
 
 1. **Evidence before assertion.** Separate supplied observations, dated external facts, recommendations and unknowns. Pin build inputs; maintain source/patch/license provenance. Absence of search results is not proof of absence.
 2. **System coexistence.** Community packages must not replace Jolla components. Private runtime isolation covers loader paths, binaries/helpers, RPM resolution, configuration, IPC and upgrade/removal. Demonstrate it through independent evidence.
@@ -266,7 +266,10 @@ The test for every sentence: would the reader miss it?
   single sentence; lists only for things a reader scans; no bold for
   emphasis in running prose, and no decorative emoji. UI text follows the
   platform: short labels, no ellipsis in menu items or buttons, and status
-  texts that say what is happening. Each project keeps its own word choices
+  texts that say what is happening. A dialog or notice is one short,
+  businesslike sentence with what the user needs, like Jolla's own text for
+  the same case. What we measured, such as a duration, goes in the spec's
+  evidence. Each project keeps its own word choices
   in its CONTRIBUTING.
 - **No chat residue:** commit messages, pull requests and handoffs give the
   change and its reason. No "Here is…" or "I hope this helps", no running
