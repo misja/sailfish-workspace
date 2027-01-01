@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "policy_baseline": "2.1.0",
+  "policy_baseline": "2.2.0",
   "development_tools": {
     "spec_kit": {
       "version": "1.1.3",
